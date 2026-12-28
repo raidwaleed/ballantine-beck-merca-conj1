@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 Proof of Ballantine–Beck–Merca Conjecture 1 (ii) (arXiv:2408.13346)"
+  description: >-
+    Standalone Mathlib-only Lean 4 (v4.36.0) proof of Conjecture 1 (ii) of Cristina Ballantine,
+    George Beck, and Mircea Merca (arXiv:2408.13346): for every integer n ≥ 21, o_3(n) ≥ d_3(n),
+    where pre_3(λ) is the multiset of products of three parts of a partition λ of n chosen from
+    distinct positions, o_3(n) counts the distinct multisets in pre_3(P(n)) whose elements are
+    all odd, and d_3(n) counts the distinct multisets in pre_3(P(n)) whose elements are pairwise
+    distinct. The proof combines an injectivity lower bound on odd partitions with at least two
+    ones (via Euler's partition theorem), an exact bijection eliminating length-≤3 error terms,
+    an odd-divisor recurrence and forbidden-4-tuple upper bound for n ≥ 463, certified pentagonal
+    and avoidance-tree bounds for 60 ≤ n ≤ 462, and kernel-verified disjoint odd-partition witness
+    lists for 21 ≤ n ≤ 59, using only standard Lean axioms (propext, Classical.choice, Quot.sound)
+    and no native_decide.
+  authors: ["Raidh Shaaz Waleed"]
+  responsible_maintainers: ["Raidh Shaaz Waleed"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05A17", "11P81", "11P84"]
+
+sources:
+  - title: "Partitions and elementary symmetric polynomials - an experimental approach"
+    authors: ["Cristina Ballantine", "George Beck", "Mircea Merca"]
+    id: "arXiv:2408.13346"
+    type: "article"
+    location: "Conjecture 1 (ii)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves Conjecture 1 (ii) in full for all n ≥ 21: distinctCount 3 n ≤ oddCount 3 n.
+      In google-deepmind/formal-conjectures the full n ≥ 21 statement was tagged research open
+      at submission time; an independent asymptotic formalization for n ≥ 100,000 exists in
+      PALOMAR-2026-12-24-000294.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2408.13346/PartitionsElementarySymmetric.lean"
+    relationship: "adapts"
+    note: >-
+      Adapts the definitions pre, oddCount, distinctCount and the theorem statement
+      oddCount_three_ge_distinctCount_three under Apache-2.0, renaming the namespace from
+      Arxiv.«2408.13346» to canonical ASCII Arxiv2408_13346 for Comparator compatibility.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000294"
+    relationship: "independent"
+    note: >-
+      Independent Palomar entry proving the asymptotic range n ≥ 100,000 (referenced in
+      google-deepmind/formal-conjectures PR #11798). The present repository is an independent
+      proof settling the full conjectured range n ≥ 21.
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proof of Arxiv2408_13346.oddCount_three_ge_distinctCount_three
+    for all n ≥ 21 using only standard Lean axioms (propext, Classical.choice, Quot.sound)
+    and no native_decide or Lean.ofReduceBool.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: "AI agents drafted and verified the Lean 4 proof against Mathlib v4.36.0."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation"
+  spend_usd: "not tracked"
+  notes: "Developed with substantial AI assistance; the entire proof is machine-checked by Lean 4 without native_decide."
+
+fidelity:
+  divergences: >-
+    The definitions pre, oddCount, distinctCount and theorem statement match
+    FormalConjectures/Arxiv/2408.13346/PartitionsElementarySymmetric.lean in
+    google-deepmind/formal-conjectures verbatim, except that the namespace Arxiv.«2408.13346»
+    is written as Arxiv2408_13346 so comparator.json uses canonical ASCII identifier components.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Raidh Shaaz Waleed"]
+  notes: >-
+    Machine-checked with Lean 4 (v4.36.0) and Palomar's official submission preflight workflow
+    (Comparator, module compliance, and axiom verification) and reviewed by the author
+    (Raidh Shaaz Waleed). Has not yet received external human peer review.
+
+alignment:
+  statements:
+    - source: "Ballantine–Beck–Merca (2024, arXiv:2408.13346), Conjecture 1 (ii)"
+      lean: "Arxiv2408_13346.oddCount_three_ge_distinctCount_three"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "Lean 4, Mathlib, and Google DeepMind Formal Conjectures."
